@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שרונה ביוטי | קליניקה לקוסמטיקה מתקדמת בחדרה</title>
+    <meta name="description" content="שרונה ביוטי - קליניקה לקוסמטיקה מתקדמת בגולדה מאיר 14, חדרה. טיפולי פנים, עיצוב גבות, איפור קבוע, לק ג'ל והסרת שיער ביחס אישי ומקצועיות של מעל עשור.">
+
+    <!-- Google Fonts: Frank Ruhl Libre (Serif Headings) & Heebo (Clean Modern Hebrew Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Frank Ruhl Libre"', 'serif'],
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF7F2',
+                        sand: '#F3ECE4',
+                        espresso: '#2B2523',
+                        taupe: '#6D625D',
+                        gold: {
+                            light: '#D4B595',
+                            DEFAULT: '#B8926A',
+                            dark: '#9E7A54',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 35px -10px rgba(43, 37, 35, 0.08)',
+                        gold: '0 10px 25px -8px rgba(184, 146, 106, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle fade-in animation for sections */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Refined subtle botanical background gradient */
+        .hero-bg {
+            background: radial-gradient(circle at 85% 15%, rgba(184, 146, 106, 0.14) 0%, rgba(250, 247, 242, 0) 55%),
+                        radial-gradient(circle at 15% 85%, rgba(243, 236, 228, 0.9) 0%, rgba(250, 247, 242, 0) 60%),
+                        #FAF7F2;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-espresso font-sans antialiased selection:bg-gold selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-50 bg-ivory/90 backdrop-blur-md border-b border-gold/15 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-sand border border-gold/30 flex items-center justify-center text-gold-dark group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <!-- Minimalist Botanical Leaf SVG -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c0-6.5 4.5-11 9-12-1 5.5-4.5 9.5-9 12zm0 0c0-6.5-4.5-11-9-12 1 5.5 4.5 9.5 9 12zm0-12V3" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-bold text-espresso leading-none tracking-tight">שרונה ביוטי</span>
+                        <span class="text-[11px] font-medium text-gold-dark mt-1 tracking-wide">קוסמטיקה מתקדמת • חדרה</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#treatments" class="text-sm font-medium text-espresso/80 hover:text-gold-dark transition-colors">טיפולים</a>
+                    <a href="#reviews" class="text-sm font-medium text-espresso/80 hover:text-gold-dark transition-colors">המלצות</a>
+                    <a href="#contact" class="text-sm font-medium text-espresso/80 hover:text-gold-dark transition-colors">שעות ומיקום</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-sm font-semibold text-white bg-gold hover:bg-gold-dark rounded-full shadow-gold transition-all duration-200 hover:-translate-y-0.5">
+                        לתיאום תור
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="פתיחת תפריט" class="md:hidden p-2.5 rounded-full text-espresso hover:bg-sand transition-colors">
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-gold/15 px-4 pt-3 pb-6 space-y-2 shadow-soft">
+            <a href="#treatments" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-medium text-espresso hover:bg-sand">טיפולים</a>
+            <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-medium text-espresso hover:bg-sand">המלצות</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-2xl text-base font-medium text-espresso hover:bg-sand">שעות ומיקום</a>
+            <div class="pt-2">
+                <a href="#booking" class="mobile-nav-link block w-full text-center px-6 py-3.5 text-base font-semibold text-white bg-gold hover:bg-gold-dark rounded-full shadow-gold">
+                    לתיאום תור
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative hero-bg pt-14 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+        <!-- Subtle decorative botanical watermark -->
+        <svg class="absolute -left-24 top-10 w-80 h-80 text-gold/10 pointer-events-none select-none" fill="none" stroke="currentColor" stroke-width="0.8" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" />
+            <circle cx="100" cy="100" r="60" stroke-dasharray="4 6" />
+            <path d="M100 20 C130 60, 130 140, 100 180 C70 140, 70 60, 100 20 Z" />
+        </svg>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Trust Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-gold/25 shadow-sm text-xs sm:text-sm font-medium text-espresso mb-7">
+                <span class="text-gold text-base leading-none">★</span>
+                <span>5.0 בגוגל • מעל עשור של לקוחות מרוצות בחדרה</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.18] tracking-tight max-w-4xl mx-auto">
+                רגע של טיפוח, מקצועיות ושלווה —
+                <span class="text-gold-dark block sm:inline">בדיוק כמו שמגיע לך</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="mt-6 text-base sm:text-lg lg:text-xl text-taupe max-w-2xl mx-auto leading-relaxed font-normal">
+                קליניקה לקוסמטיקה מתקדמת בגולדה מאיר 14, חדרה. טיפולי פנים, עיצוב גבות, איפור קבוע, לק ג'ל והסרת שיער ביחס אישי, אווירה רגועה ודיוק בלתי מתפשר.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-semibold text-white bg-gold hover:bg-gold-dark rounded-full shadow-gold transition-all duration-200 hover:-translate-y-0.5">
+                    <span>לתיאום תור מהיר בוואטסאפ</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </a>
+                <a href="#treatments" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-espresso bg-white hover:bg-sand border border-gold/30 rounded-full transition-all duration-200">
+                    למגוון הטיפולים
+                </a>
+            </div>
+
+            <!-- Trust Strip -->
+            <div class="mt-14 pt-8 border-t border-gold/20 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="flex items-center justify-center gap-3 bg-white/70 rounded-2xl py-3.5 px-5 border border-gold/15">
+                    <div class="w-9 h-9 rounded-full bg-sand text-gold-dark flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <span class="text-sm font-semibold text-espresso">ניסיון של מעל 10 שנים</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 bg-white/70 rounded-2xl py-3.5 px-5 border border-gold/15">
+                    <div class="w-9 h-9 rounded-full bg-sand text-gold-dark flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                    </div>
+                    <span class="text-sm font-semibold text-espresso">אווירה נקייה, שקטה ואישית</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 bg-white/70 rounded-2xl py-3.5 px-5 border border-gold/15">
+                    <div class="w-9 h-9 rounded-full bg-sand text-gold-dark flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <span class="text-sm font-semibold text-espresso">זמינות תורים ומחירים הוגנים</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. TREATMENTS SECTION ==================== -->
+    <section id="treatments" class="py-20 bg-white border-y border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">הטיפולים בקליניקה</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    טיפוח מדויק המותאם בדיוק עבורך
+                </h2>
+                <p class="text-taupe mt-3 text-base">
+                    בחרי את הטיפול שמעניין אותך כדי להוסיף אותו ישירות לבקשת התיאום בוואטסאפ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-up">
+                <!-- Card 1: Facials -->
+                <div class="group bg-ivory rounded-3xl p-7 border border-gold/20 hover:border-gold hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">טיפולי פנים מתקדמים</h3>
+                        <p class="text-taupe text-sm leading-relaxed">
+                            התאמה אישית לסוג העור, ניקוי עמוק, הזנה, שיקום וזוהר — עם חומרים איכותיים ויד עדינה ומקצועית.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15">
+                        <button type="button" data-treatment="טיפולי פנים מתקדמים" class="select-treatment-btn w-full py-2.5 px-4 rounded-full bg-white hover:bg-gold hover:text-white text-gold-dark border border-gold/35 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                            <span>בחרי לתיאום תור</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Eyebrows -->
+                <div class="group bg-ivory rounded-3xl p-7 border border-gold/20 hover:border-gold hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">עיצוב גבות מקצועי</h3>
+                        <p class="text-taupe text-sm leading-relaxed">
+                            דיוק אסתטי, שמירה על המראה הטבעי והתאמה מושלמת למבנה הפנים שלך למראה רענן ומסודר.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15">
+                        <button type="button" data-treatment="עיצוב גבות מקצועי" class="select-treatment-btn w-full py-2.5 px-4 rounded-full bg-white hover:bg-gold hover:text-white text-gold-dark border border-gold/35 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                            <span>בחרי לתיאום תור</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Permanent Makeup -->
+                <div class="group bg-ivory rounded-3xl p-7 border border-gold/20 hover:border-gold hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">איפור קבוע בכל השיטות</h3>
+                        <p class="text-taupe text-sm leading-relaxed">
+                            מראה טבעי, מדויק ועמיד לאורך זמן — הדגשת תווי הפנים בעדינות ובטכניקות המתקדמות ביותר.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15">
+                        <button type="button" data-treatment="איפור קבוע" class="select-treatment-btn w-full py-2.5 px-4 rounded-full bg-white hover:bg-gold hover:text-white text-gold-dark border border-gold/35 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                            <span>בחרי לתיאום תור</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Nails & Pedicure -->
+                <div class="group bg-ivory rounded-3xl p-7 border border-gold/20 hover:border-gold hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">מניקור, לק ג'ל ופדיקור</h3>
+                        <p class="text-taupe text-sm leading-relaxed">
+                            עבודה יסודית, נקייה וסטרילית, מריחה מדויקת ועמידות גבוהה למראה מטופח לאורך שבועות.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-gold/15">
+                        <button type="button" data-treatment="מניקור / לק ג'ל / פדיקור" class="select-treatment-btn w-full py-2.5 px-4 rounded-full bg-white hover:bg-gold hover:text-white text-gold-dark border border-gold/35 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                            <span>בחרי לתיאום תור</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5: Hair Removal -->
+                <div class="group bg-ivory rounded-3xl p-7 border border-gold/20 hover:border-gold hover:shadow-soft transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 h-full">
+                        <div class="max-w-xl">
+                            <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-espresso mb-2.5">הסרת שיער</h3>
+                            <p class="text-taupe text-sm leading-relaxed">
+                                טיפול עדין, יסודי ובטוח לעור חלק ונעים — באווירה רגועה, פרטית ומכבדת עם הקפדה מלאה על היגיינה ונוחות.
+                            </p>
+                        </div>
+                        <div class="lg:w-56 shrink-0 pt-4 lg:pt-0 border-t lg:border-t-0 border-gold/15">
+                            <button type="button" data-treatment="הסרת שיער" class="select-treatment-btn w-full py-3 px-5 rounded-full bg-white hover:bg-gold hover:text-white text-gold-dark border border-gold/35 text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                <span>בחרי לתיאום תור</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SMART WHATSAPP APPOINTMENT BUILDER ==================== -->
+    <section id="booking" class="py-20 bg-sand/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 fade-in-up">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">תיאום תור ב-10 שניות</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    בואי נתאם לך תור בוואטסאפ
+                </h2>
+                <p class="text-taupe mt-3 text-base">
+                    סמני את הטיפולים והשעות הנוחות לך, וההודעה תיפתח ישירות מול שרונה — בלי לחכות על הקו.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-soft border border-gold/20 overflow-hidden fade-in-up">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Builder Controls (7 cols) -->
+                    <div class="lg:col-span-7 p-6 sm:p-9 space-y-8">
+                        <!-- Step 1: Select Treatments -->
+                        <div>
+                            <label class="block text-sm font-bold text-espresso mb-3">
+                                1. באילו טיפולים את מעוניינת? <span class="font-normal text-taupe">(ניתן לבחור יותר מאחד)</span>
+                            </label>
+                            <div class="flex flex-wrap gap-2.5" id="treatment-chips">
+                                <button type="button" data-chip="טיפולי פנים מתקדמים" class="chip-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all">
+                                    טיפולי פנים מתקדמים
+                                </button>
+                                <button type="button" data-chip="עיצוב גבות מקצועי" class="chip-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all">
+                                    עיצוב גבות מקצועי
+                                </button>
+                                <button type="button" data-chip="איפור קבוע" class="chip-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all">
+                                    איפור קבוע
+                                </button>
+                                <button type="button" data-chip="מניקור / לק ג'ל / פדיקור" class="chip-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all">
+                                    מניקור / לק ג'ל / פדיקור
+                                </button>
+                                <button type="button" data-chip="הסרת שיער" class="chip-btn px-4 py-2.5 rounded-full text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all">
+                                    הסרת שיער
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Preferred Time Window -->
+                        <div>
+                            <label class="block text-sm font-bold text-espresso mb-3">
+                                2. מתי הכי נוח לך להגיע?
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="time-options">
+                                <button type="button" data-time="בוקר (08:30–13:00)" class="time-btn px-4 py-3 rounded-2xl text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all text-center">
+                                    בוקר (08:30–13:00)
+                                </button>
+                                <button type="button" data-time="אחר הצהריים (16:00–19:00)" class="time-btn px-4 py-3 rounded-2xl text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all text-center">
+                                    אחר הצהריים (16:00–19:00)
+                                </button>
+                                <button type="button" data-time="שישי בבוקר" class="time-btn px-4 py-3 rounded-2xl text-sm font-medium border border-gold/30 bg-ivory text-espresso hover:border-gold transition-all text-center">
+                                    שישי בבוקר
+                                </button>
+                                <button type="button" data-time="גמישה" class="time-btn active-time px-4 py-3 rounded-2xl text-sm font-semibold border-2 border-gold bg-gold text-white transition-all text-center">
+                                    גמישה
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Optional Details -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="clientName" class="block text-xs font-bold text-espresso mb-1.5">שם מלא (אופציונלי)</label>
+                                <input type="text" id="clientName" placeholder="איך קוראים לך?" class="w-full px-4 py-3 rounded-2xl border border-gold/30 bg-ivory/60 focus:bg-white focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none text-sm transition-all">
+                            </div>
+                            <div>
+                                <label for="clientNote" class="block text-xs font-bold text-espresso mb-1.5">הערה קצרה (אופציונלי)</label>
+                                <input type="text" id="clientNote" placeholder="למשל: יום מועדף או שאלה" class="w-full px-4 py-3 rounded-2xl border border-gold/30 bg-ivory/60 focus:bg-white focus:border-gold focus:ring-2 focus:ring-gold/20 outline-none text-sm transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live WhatsApp Preview & Send Panel (5 cols) -->
+                    <div class="lg:col-span-5 bg-espresso text-ivory p-6 sm:p-9 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gold-light">תצוגה מקדימה להודעה</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs text-emerald-300 font-medium">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    מענה אישי משרונה
+                                </span>
+                            </div>
+
+                            <!-- Chat Bubble Preview -->
+                            <div class="bg-white/10 border border-white/15 rounded-2xl p-5 text-sm leading-relaxed text-ivory/95 whitespace-pre-line font-normal" id="wa-preview">
+                                היי שרונה, אשמח לתאם תור בקליניקה.
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/10 space-y-3">
+                            <a id="wa-send-btn" href="https://wa.me/972544714201" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 bg-gold hover:bg-gold-dark text-white font-semibold text-base rounded-full shadow-gold transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.461 3.49 1.337 5.012L2 22l5.091-1.335a9.97 9.97 0 004.94 1.302h.004c5.535 0 10.031-4.496 10.031-10.031S17.568 2 12.031 2zm5.854 14.23c-.246.693-1.43 1.326-1.99 1.41-.513.077-1.178.11-1.903-.121-.443-.14-1.012-.33-1.74-.644-3.058-1.321-5.055-4.42-5.207-4.623-.152-.203-1.242-1.653-1.242-3.153 0-1.5.786-2.238 1.066-2.543.28-.305.61-.381.813-.381.203 0 .406.002.584.011.187.009.439-.071.686.524.254.61.864 2.11.94 2.262.076.152.127.33.025.533-.102.203-.152.33-.305.508-.152.178-.321.397-.457.533-.152.152-.311.318-.133.623.178.305.79 1.303 1.696 2.11 1.165 1.038 2.147 1.36 2.452 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.28.102 1.778.838 2.083.991.305.152.508.229.584.356.076.127.076.736-.17 1.43z"/>
+                                </svg>
+                                <span>שליחת בקשה לתור בוואטסאפ</span>
+                            </a>
+                            <p class="text-[11px] text-center text-ivory/60">
+                                פותח שיחת וואטסאפ ישירה למספר 054-471-4201
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. CLIENT REVIEWS SECTION ==================== -->
+    <section id="reviews" class="py-20 bg-white border-t border-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">לקוחות ממליצות</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    האהבה של הלקוחות שלנו
+                </h2>
+                <p class="text-taupe mt-2 text-sm">דירוג 5.0 בגוגל מלקוחות שמלוות את הקליניקה כבר שנים</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 fade-in-up">
+                <!-- Review 1 -->
+                <div class="bg-ivory rounded-3xl p-6 border border-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-3" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-espresso/90 text-sm leading-relaxed">
+                            "הקליניקה של שרונה משלבת מקצועיות ויחס אישי! מטופלת אצל שרונה מעל לעשור ולא מוכנה להחליף אותה."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-sand text-gold-dark font-serif font-bold flex items-center justify-center">ר</div>
+                        <span class="text-sm font-semibold text-espresso">רונית י.</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-ivory rounded-3xl p-6 border border-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-3" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-espresso/90 text-sm leading-relaxed">
+                            "שרונה קוסמטיקאית מקצועית בצורה בלתי רגילה, בנוסף אדם מקסים, נעימה ואדיבה. יוצאת ממנה כל פעם מחדש מרוצה."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-sand text-gold-dark font-serif font-bold flex items-center justify-center">א</div>
+                        <span class="text-sm font-semibold text-espresso">אורנה ב.</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-ivory rounded-3xl p-6 border border-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-3" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-espresso/90 text-sm leading-relaxed">
+                            "שרונה היא קוסמטיקאית נפלאה, מאוד נעימה, עם תודעת שירות גבוהה. מחירים שווים לכל נפש וזמינות תורים גבוהה."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-sand text-gold-dark font-serif font-bold flex items-center justify-center">ט</div>
+                        <span class="text-sm font-semibold text-espresso">טובית פ.</span>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="bg-ivory rounded-3xl p-6 border border-gold/20 flex flex-col justify-between">
+                    <div>
+                        <div class="text-gold text-base tracking-widest mb-3" aria-label="5 כוכבים">★★★★★</div>
+                        <p class="text-espresso/90 text-sm leading-relaxed">
+                            "שרונה מטפלת מקצועית, נעימה, עדינה וסופר שירותית. כיף להגיע אליה בכל פעם מחדש. מומלצת בחום!"
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-gold/15 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-sand text-gold-dark font-serif font-bold flex items-center justify-center">ג</div>
+                        <span class="text-sm font-semibold text-espresso">גל א.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. LOCATION, HOURS & CONTACT ==================== -->
+    <section id="contact" class="py-20 bg-ivory border-t border-gold/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <div class="bg-white rounded-3xl shadow-soft border border-gold/20 p-7 sm:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    
+                    <!-- Details -->
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">דרכי הגעה ויצירת קשר</span>
+                            <h2 class="font-serif text-3xl font-bold text-espresso mt-1.5">מחכה לך בקליניקה</h2>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Address -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-sand text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-taupe">כתובת הקליניקה</div>
+                                    <div class="font-semibold text-espresso text-base">גולדה מאיר 14, חדרה</div>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-sand text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-taupe">טלפון לתיאום תורים</div>
+                                    <a href="tel:0544714201" dir="ltr" class="font-semibold text-espresso hover:text-gold-dark transition-colors text-base inline-block">054-471-4201</a>
+                                </div>
+                            </div>
+
+                            <!-- Hours -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-sand text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-taupe">שעות פעילות (בתיאום מראש)</div>
+                                    <div class="text-sm font-medium text-espresso space-y-0.5 mt-0.5">
+                                        <div>א'–ה': 08:30–19:00</div>
+                                        <div>שישי: 08:30–13:00</div>
+                                        <div class="text-taupe">שבת: סגור</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation & Social Buttons -->
+                    <div class="bg-sand/60 rounded-3xl p-6 sm:p-8 border border-gold/20 space-y-4">
+                        <h3 class="font-serif text-xl font-bold text-espresso">ניווט מהיר לקליניקה</h3>
+                        <p class="text-xs text-taupe leading-relaxed">
+                            גולדה מאיר 14, חדרה — לחצי לניווט ישיר באפליקציה המועדפת עלייך:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <a href="https://www.google.com/maps/search/?api=1&query=%D7%92%D7%95%D7%9C%D7%93%D7%94+%D7%9E%D7%90%D7%99%D7%A8+14+%D7%97%D7%93%D7%A8%D7%94" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-2xl bg-white hover:bg-gold hover:text-white text-espresso border border-gold/25 text-sm font-semibold transition-all text-center shadow-sm">
+                                ניווט ב-Google Maps
+                            </a>
+                            <a href="https://waze.com/ul?q=%D7%92%D7%95%D7%9C%D7%93%D7%94+%D7%9E%D7%90%D7%99%D7%A8+14+%D7%97%D7%93%D7%A8%D7%94&navigate=yes" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-2xl bg-white hover:bg-gold hover:text-white text-espresso border border-gold/25 text-sm font-semibold transition-all text-center shadow-sm">
+                                ניווט ב-Waze
+                            </a>
+                        </div>
+
+                        <div class="pt-4 border-t border-gold/20 flex items-center justify-between">
+                            <span class="text-xs font-medium text-taupe">עקבי אחרינו בפייסבוק:</span>
+                            <a href="https://www.facebook.com/sharona.beauty/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-gold-dark hover:text-espresso transition-colors">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                                </svg>
+                                <span>שרונה ביוטי</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-espresso text-ivory/75 py-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="font-serif text-base font-bold text-ivory">שרונה ביוטי</div>
+            <div>© 2026 שרונה ביוטי – קליניקה לקוסמטיקה מתקדמת, חדרה</div>
+        </div>
+    </footer>
+
+    <!-- ==================== 8. FLOATING WHATSAPP BUTTON (BOTTOM-LEFT FOR RTL) ==================== -->
+    <a href="https://wa.me/972544714201?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%A8%D7%95%D7%A0%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%AA%D7%95%D7%A8%20%D7%91%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%94" target="_blank" rel="noopener noreferrer" aria-label="שליחת הודעה בוואטסאפ" class="fixed bottom-5 left-5 z-50 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center transition-transform duration-200 hover:scale-105">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.461 3.49 1.337 5.012L2 22l5.091-1.335a9.97 9.97 0 004.94 1.302h.004c5.535 0 10.031-4.496 10.031-10.031S17.568 2 12.031 2zm5.854 14.23c-.246.693-1.43 1.326-1.99 1.41-.513.077-1.178.11-1.903-.121-.443-.14-1.012-.33-1.74-.644-3.058-1.321-5.055-4.42-5.207-4.623-.152-.203-1.242-1.653-1.242-3.153 0-1.5.786-2.238 1.066-2.543.28-.305.61-.381.813-.381.203 0 .406.002.584.011.187.009.439-.071.686.524.254.61.864 2.11.94 2.262.076.152.127.33.025.533-.102.203-.152.33-.305.508-.152.178-.321.397-.457.533-.152.152-.311.318-.133.623.178.305.79 1.303 1.696 2.11 1.165 1.038 2.147 1.36 2.452 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.28.102 1.778.838 2.083.991.305.152.508.229.584.356.076.127.076.736-.17 1.43z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            menuBtn.addEventListener('click', toggleMobileMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+                });
+            });
+
+            // 2. Smart WhatsApp Appointment Builder State
+            const selectedTreatments = new Set();
+            let selectedTime = 'גמישה';
+
+            const chipButtons = document.querySelectorAll('.chip-btn');
+            const timeButtons = document.querySelectorAll('.time-btn');
+            const treatmentCardBtns = document.querySelectorAll('.select-treatment-btn');
+            const clientNameInput = document.getElementById('clientName');
+            const clientNoteInput = document.getElementById('clientNote');
+            const waPreview = document.getElementById('wa-preview');
+            const waSendBtn = document.getElementById('wa-send-btn');
+            const bookingSection = document.getElementById('booking');
+
+            const SHARONA_PHONE = '972544714201';
+
+            function renderChipStyles() {
+                chipButtons.forEach(btn => {
+                    const val = btn.dataset.chip;
+                    if (selectedTreatments.has(val)) {
+                        btn.classList.remove('bg-ivory', 'text-espresso', 'border-gold/30');
+                        btn.classList.add('bg-gold', 'text-white', 'border-gold', 'font-semibold');
+                    } else {
+                        btn.classList.remove('bg-gold', 'text-white', 'border-gold', 'font-semibold');
+                        btn.classList.add('bg-ivory', 'text-espresso', 'border-gold/30');
+                    }
+                });
+            }
+
+            function updateWhatsAppMessage() {
+                const name = clientNameInput.value.trim();
+                const note = clientNoteInput.value.trim();
+                const treatmentsList = Array.from(selectedTreatments);
+
+                let msg = name ? `היי שרונה, שמי ${name} ואשמח לתאם תור בקליניקה.` : `היי שרונה, אשמח לתאם תור בקליניקה.`;
+
+                if (treatmentsList.length > 0) {
+                    msg += `\nטיפול מבוקש: ${treatmentsList.join(', ')}`;
+                }
+
+                msg += `\nזמינות מועדפת: ${selectedTime}`;
+
+                if (note) {
+                    msg += `\nהערה: ${note}`;
+                }
+
+                msg += `\nתודה רבה!`;
+
+                waPreview.textContent = msg;
+                waSendBtn.href = `https://wa.me/${SHARONA_PHONE}?text=${encodeURIComponent(msg)}`;
+            }
+
+            // Toggle chips directly
+            chipButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.dataset.chip;
+                    if (selectedTreatments.has(val)) {
+                        selectedTreatments.delete(val);
+                    } else {
+                        selectedTreatments.add(val);
+                    }
+                    renderChipStyles();
+                    updateWhatsAppMessage();
+                });
+            });
+
+            // Sync from Treatment Cards -> Builder + Smooth Scroll
+            treatmentCardBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const val = btn.dataset.treatment;
+                    selectedTreatments.add(val);
+                    renderChipStyles();
+                    updateWhatsAppMessage();
+                    bookingSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Time window selection
+            timeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedTime = btn.dataset.time;
+                    timeButtons.forEach(b => {
+                        b.classList.remove('bg-gold', 'text-white', 'border-2', 'border-gold', 'font-semibold');
+                        b.classList.add('bg-ivory', 'text-espresso', 'border', 'border-gold/30', 'font-medium');
+                    });
+                    btn.classList.remove('bg-ivory', 'text-espresso', 'border', 'border-gold/30', 'font-medium');
+                    btn.classList.add('bg-gold', 'text-white', 'border-2', 'border-gold', 'font-semibold');
+                    updateWhatsAppMessage();
+                });
+            });
+
+            // Live input updates
+            clientNameInput.addEventListener('input', updateWhatsAppMessage);
+            clientNoteInput.addEventListener('input', updateWhatsAppMessage);
+
+            // Initialize preview
+            updateWhatsAppMessage();
+
+            // 3. Subtle Scroll Fade-In Observer
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
